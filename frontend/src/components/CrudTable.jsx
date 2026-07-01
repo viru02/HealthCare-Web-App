@@ -1,0 +1,5 @@
+import { Button, Chip, IconButton, Stack } from '@mui/material';
+import { Table } from 'react-bootstrap';
+import EditIcon from '@mui/icons-material/Edit';import DeleteIcon from '@mui/icons-material/Delete';
+export default function CrudTable({columns,rows,onEdit,onDelete}){return <Table responsive hover className="align-middle"><thead><tr><th>#</th>{columns.map(c=><th key={c.key}>{c.label}</th>)}<th>Actions</th></tr></thead><tbody>{rows.map((row,i)=><tr key={row.id}><td>{i+1}</td>{columns.map(c=><td key={c.key}>{c.render?c.render(row):row[c.key]}</td>)}<td><Stack direction="row" spacing={1}><IconButton color="primary" onClick={()=>onEdit(row)}><EditIcon/></IconButton><IconButton color="error" onClick={()=>onDelete(row.id)}><DeleteIcon/></IconButton></Stack></td></tr>)}{!rows.length&&<tr><td colSpan={columns.length+2} className="text-center text-muted py-4">No records found</td></tr>}</tbody></Table>}
+export const StatusChip=({value})=><Chip size="small" label={value} color={value==='Active'||value==='Completed'||value==='Open'?'success':'default'}/>;
